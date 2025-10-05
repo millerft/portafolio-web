@@ -1,0 +1,225 @@
+/* ========================================= */
+/* 1. VARIABLES Y ESTILOS BASE (ZZZ PALETTE) */
+/* ========================================= */
+
+:root {
+    /* Paleta ZZZ: Alto Contraste y Neón */
+    --color-dark: #101010;          /* Fondo Urbano Oscuro */
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #AAAAAA;
+    --neon-accent: #00FFFF;         /* Cian Eléctrico (Principal) */
+    --glitch-pink: #FF0055;         /* Color de Falla/Acento Secundario */
+    --glitch-yellow: #FFFF00;
+    --border-color: #333333;        /* Color de línea de interfaz */
+    --system-font: 'Montserrat', sans-serif;
+}
+
+/* Base del Sistema */
+body {
+    background-color: var(--color-dark);
+    color: var(--color-text-primary);
+    font-family: var(--system-font);
+    margin: 0;
+    line-height: 1.6;
+    overflow-x: hidden; /* Previene barras de scroll por animaciones glitch */
+}
+
+.system-main {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* --- Tipografía de Interfaz de Usuario (UI) --- */
+
+.data-text {
+    font-size: 0.9em;
+    color: var(--neon-accent);
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.glitch-title {
+    font-size: 4em;
+    font-weight: 900;
+    margin: 10px 0;
+    color: var(--color-text-primary);
+    position: relative;
+    text-shadow: 0 0 5px var(--neon-accent);
+    animation: light-glitch 5s infinite step-end alternate; /* Animación de pulsación sutil */
+}
+
+/* Animación de Glitch (Cambio de color y ligera distorsión) */
+@keyframes light-glitch {
+    0%, 70%, 100% {
+        text-shadow: 0 0 5px var(--neon-accent);
+    }
+    75% {
+        text-shadow: 2px 2px 0 var(--glitch-pink), -2px -2px 0 var(--glitch-yellow);
+        transform: translate(-1px, 1px);
+    }
+    80% {
+        text-shadow: 0 0 5px var(--neon-accent);
+        transform: translate(0);
+    }
+    90% {
+        text-shadow: -1px 0 0 var(--glitch-pink);
+    }
+}
+
+/* ========================================= */
+/* 2. ENCABEZADO Y NAVEGACIÓN (HEADER/NAV)  */
+/* ========================================= */
+
+.header {
+    background: var(--color-dark);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.logo {
+    font-size: 1.2em;
+    font-weight: 900;
+    color: var(--glitch-yellow);
+    display: flex;
+    align-items: center;
+}
+
+.logo::before {
+    content: attr(data-module);
+    color: var(--color-text-secondary);
+    font-size: 0.8em;
+    margin-right: 10px;
+}
+
+.nav a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+    margin-left: 25px;
+    padding: 5px 0;
+    transition: color 0.3s, text-shadow 0.3s;
+    /* Estilo de corchete para enlaces de navegación */
+    border: 1px solid transparent; 
+    padding: 5px 10px;
+}
+
+.nav a:hover {
+    color: var(--neon-accent);
+    text-shadow: 0 0 8px var(--neon-accent);
+    border-color: var(--neon-accent); /* Borde de enfoque al pasar el ratón */
+}
+
+/* ========================================= */
+/* 3. SECCIÓN HERO (PANTALLA PRINCIPAL)    */
+/* ========================================= */
+
+.hero-screen-v2 {
+    min-height: 80vh; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;    
+    text-align: center;
+    position: relative;
+    padding: 80px 0;
+    border-bottom: 3px solid var(--neon-accent);
+    box-shadow: 0 5px 15px rgba(0, 255, 255, 0.2);
+    /* Puedes añadir aquí el fondo de ruido/estática si lo deseas */
+}
+
+.hero-content-v2 {
+    /* Contenido centrado debajo de la foto */
+    margin-top: 40px; 
+}
+
+/* --- ESTILOS DE AVATAR (AGENTE) --- */
+
+.agent-avatar-container {
+    width: 200px;
+    height: 200px;
+    background-color: var(--color-dark);
+    border: 3px solid var(--neon-accent);
+    box-shadow: 0 0 15px var(--neon-accent);
+    padding: 5px; 
+    position: relative;
+    /* Diseño de corte tipo UI de ZZZ */
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); 
+    transition: transform 0.3s;
+}
+
+.agent-avatar-container:hover {
+    transform: scale(1.05); /* Sutil efecto al pasar el ratón */
+    box-shadow: 0 0 25px var(--neon-accent);
+}
+
+.agent-avatar {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #222; 
+}
+
+.agent-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    filter: saturate(1.2) contrast(1.1); /* Alto contraste para la estética */
+}
+
+/* --- Botón de Llamada a la Acción (CTA) --- */
+
+.cta-button {
+    display: inline-block;
+    padding: 15px 40px; /* Un poco más grande para impacto */
+    margin-top: 30px;
+    background: var(--neon-accent);
+    color: var(--color-dark);
+    border: none;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: background 0.3s, box-shadow 0.3s;
+    /* Corte lateral, como una etiqueta de datos */
+    clip-path: polygon(0 0, 90% 0, 100% 25%, 100% 100%, 0 100%); 
+}
+
+.cta-button:hover {
+    background: var(--glitch-pink);
+    box-shadow: 0 0 15px var(--glitch-pink);
+}
+
+/* ========================================= */
+/* 4. PIE DE PÁGINA (FINAL DE SESIÓN)       */
+/* ========================================= */
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    margin-top: 40px;
+    color: var(--color-text-secondary);
+}
+
+/* ========================================= */
+/* 5. ESTILOS PARA PÁGINAS SECUNDARIAS      */
+/* (Proyectos, Habilidades, Contacto)     */
+/* (Añade esto en las páginas secundarias)*/
+/* ========================================= */
+
+.system-section {
+    padding: 60px 0;
+}
+
+.section-title {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--neon-accent);
+    margin-bottom: 40px;
+    /* Estilo de corchete alrededor del texto, imitando UI */
+    padding: 0 10px;
+    border-left: 5px solid var(--neon-accent);
+    border-right: 5px solid var(--neon-accent);
+}
